@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <!-- Cargamos Tailwind CSS para un diseño responsive y moderno -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Aventura Gráfica Interactiva: La Carretera</title>
+    <!-- Configuración personalizada de Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'custom-dark-blue': '#1e3a8a', // Azul oscuro para los botones
+                        'custom-black': '#111827', // Fondo negro oscuro
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-image: url(Imágenes/fondo.jpg);
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            background-color: #000000;
+            overflow-x: hidden;
+        }
+
+        .main-container {
+            background-color: rgba(17, 24, 39, 0.9);
+            min-height: 100vh;
+        }
+
+        .responsive-img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .iframe-container {
+            width: 100%;
+            max-width: 700px;
+            height: 500px;
+        }
+
+        .modal {
+            background-color: rgba(0, 0, 0, 0.9);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 50;
+        }
+
+        .modal-body {
+            background-color: #1f2937;
+            padding: 2rem;
+            border-radius: 0.75rem;
+            max-width: 90%;
+            max-height: 90%;
+            overflow: auto;
+            position: relative;
+        }
+
+        .modal-close-btn {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: white;
+            padding: 0.5rem;
+        }
+
+        .modal-diagram-img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+    </style>
+</head>
+
+<body class="bg-black text-white">
+    <main class="main-container max-w-4xl mx-auto p-4 sm:p-8 shadow-2xl rounded-lg">
+        <header class="text-center mb-10 p-4 border-b border-gray-700">
+            <h1 class="text-4xl sm:text-5xl font-extrabold text-white">Aventura Gráfica Interactiva: La Carretera</h1>
+            <details class="mt-4">
+                <summary class="inline-block px-4 py-2 bg-custom-dark-blue text-white rounded-lg shadow-md cursor-pointer hover:bg-blue-800 transition duration-300">Integrantes</summary>
+                <p class="text-gray-300 mt-2">Gaspar Slomka y Lucio Lorenzo Montozzi</p>
+            </details>
+        </header>
+
+        <div id="Inicio" class="space-y-12">
+            <div class="flex flex-wrap justify-center gap-3 mb-8">
+                <a href="#id"><button class="px-5 py-2 rounded-lg bg-custom-dark-blue text-white font-semibold hover:bg-blue-800 transition duration-300 shadow-md">Idea</button></a>
+                <a href="#dr"><button class="px-5 py-2 rounded-lg bg-custom-dark-blue text-white font-semibold hover:bg-blue-800 transition duration-300 shadow-md">Diagrama</button></a>
+                <a href="#im"><button class="px-5 py-2 rounded-lg bg-custom-dark-blue text-white font-semibold hover:bg-blue-800 transition duration-300 shadow-md">Imágenes</button></a>
+                <a href="#cr"><button class="px-5 py-2 rounded-lg bg-custom-dark-blue text-white font-semibold hover:bg-blue-800 transition duration-300 shadow-md">Código</button></a>
+                <a href="#pr"><button class="px-5 py-2 rounded-lg bg-custom-dark-blue text-white font-semibold hover:bg-blue-800 transition duration-300 shadow-md">Programa</button></a>
+            </div>
+
+            <img src="Imágenes/0.png" alt="Título" class="responsive-img w-full">
+
+            <section id="id" class="p-4 rounded-xl bg-gray-800/50">
+                <h2 class="text-3xl font-bold mb-4 border-l-4 border-custom-dark-blue pl-3">¿De que trata nuestro trabajo?</h2>
+                <p class="text-gray-300 leading-relaxed">Para este trabajo, usamos un cuento llamado 'La Carretera', que proviene del libro 'El Hombre
+                    Ilustrado' de Ray Bradbury, el cual trata de un humilde campesino que vive con su familia en un área
+                    ruralen el medio de un campo junto a una calle. La vida de Hernando es sencilla, ligada al campo y
+                    al arado, y está muy alejado de las noticias y la vida urbana, hasta que de repente aparecen una
+                    infinidad de autos pasando a gran velocidad, y después aparece uno que frena forzosamente para
+                    pedirle agua para el radiador, y le dice que comenzó una supuesta guerra atómica y se escapan
+                    rápidamente. Después de eso Hernando reflexiona brevemente sobre lo que le han dicho, pero su vida
+                    sigue siendo la misma.</p>
+            </section>
+
+            <section id="dr" class="p-4 rounded-xl bg-gray-800/50">
+                <h4 class="text-xl font-semibold mb-3 border-l-4 border-custom-dark-blue pl-3">Diagrama</h4>
+                <p class="text-gray-300 mb-4">Armamos un diagrama por cada pantalla, donde se muestra cada situación vista dentro
+                    del cuento, pero además le agregamos tres caminos alternativos, uno que simplemente te lleva al
+                    mismo final, pero para los otros dos inventamos otros recorridos</p>
+                <details class="mt-4">
+                    <summary class="inline-block px-4 py-2 bg-custom-dark-blue text-white rounded-lg shadow-md cursor-pointer hover:bg-blue-800 transition duration-300">Ver diagrama</summary>
+                    <div class="grid grid-cols-1 gap-4 mt-4">
+                        <img src="Imágenes/Diagrama tpfinalparte1.jpg" alt="Código 1" class="responsive-img">
+                    </div>
+                </details>
+            </section>
+
+            <section id="im" class="p-4 rounded-xl bg-gray-800/50">
+                <h4 class="text-xl font-semibold mb-3 border-l-4 border-custom-dark-blue pl-3">Imágenes</h4>
+                <p class="text-gray-300 mb-4">Creamos las imágenes visuales con la Inteligencia Artificial: Gemini, basándonos en cada pantalla de
+                    la historia</p>
+                <details class="mt-4">
+                    <summary class="inline-block px-4 py-2 bg-custom-dark-blue text-white rounded-lg shadow-md cursor-pointer hover:bg-blue-800 transition duration-300">Ver imágenes</summary>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 mt-4">
+                        <img src="Imágenes/0.png" alt="Imagen 0" class="responsive-img">
+                        <img src="Imágenes/1.png" alt="Imagen 1" class="responsive-img">
+                        <img src="Imágenes/2.png" alt="Imagen 2" class="responsive-img">
+                        <img src="Imágenes/3.png" alt="Imagen 3" class="responsive-img">
+                        <img src="Imágenes/4.png" alt="Imagen 4" class="responsive-img">
+                        <img src="Imágenes/5.png" alt="Imagen 5" class="responsive-img">
+                        <img src="Imágenes/6.png" alt="Imagen 6" class="responsive-img">
+                        <img src="Imágenes/7.png" alt="Imagen 7" class="responsive-img">
+                        <img src="Imágenes/8.png" alt="Imagen 8" class="responsive-img">
+                        <img src="Imágenes/9.png" alt="Imagen 9" class="responsive-img">
+                        <img src="Imágenes/10.png" alt="Imagen 10" class="responsive-img">
+                        <img src="Imágenes/11.png" alt="Imagen 11" class="responsive-img">
+                        <img src="Imágenes/12.png" alt="Imagen 12" class="responsive-img">
+                        <img src="Imágenes/13.png" alt="Imagen 13" class="responsive-img">
+                        <img src="Imágenes/14.png" alt="Imagen 14" class="responsive-img">
+                    </div>
+                </details>
+            </section>
+
+            <section id="cr" class="p-4 rounded-xl bg-gray-800/50">
+                <h4 class="text-xl font-semibold mb-3 border-l-4 border-custom-dark-blue pl-3">Código</h4>
+                <p class="text-gray-300 mb-4 text-sm leading-relaxed">El código está funcionalmente dividido en dos archivos: tpfinalparte1.js, que funciona como el motor principal que gestiona el flujo, la lógica de interacción y los estados del juego, y Funciones.js, que actúa como un módulo de apoyo albergando la narrativa completa y las funciones. El corazón de toda la aplicación es una variable global, generalmente denominada título, que opera como un índice o marcador de estado, determinando qué parte de la historia se encuentra activa en un momento dado. Durante la fase inicial de carga (preload), el programa asegura que todos los activos necesarios, incluyendo un conjunto de 15 imágenes de fondo, la música ambiental de inicio, y un sonido de clic para los botones, estén disponibles. Una vez que el entorno se configura (setup), el programa llama a la función de textos para cargar los 15 fragmentos narrativos en una matriz que se sincroniza con las imágenes y el índice título. La función draw se ejecuta en un bucle continuo y es la responsable de la presentación visual: basándose en el valor actual de título, muestra la imagen de fondo y el párrafo de texto asociado a esa escena. Además, utiliza una serie de sentencias condicionales (if) para determinar qué botones deben aparecer en la pantalla, ya sean botones estándar de avance o botones de decisión que presentan una bifurcación en la trama. La interactividad recae completamente en la función mousePressed, que se activa cada vez que el usuario hace clic con el ratón. Esta función es el centro neurálgico de la lógica, ya que primero utiliza una función de detección de colisión (click) para verificar si el cursor está sobre un botón activo, y luego, dependiendo del botón presionado y del valor actual de título, actualiza el valor de título para dirigir la historia. Por ejemplo, un clic puede simplemente avanzar la historia secuencialmente de título = 2 a título = 3, o si es un botón de decisión, puede hacer que el índice salte a un final prematuro o a una sub-trama diferente, como ir de título = 1 a título = 14. El archivo auxiliar Funciones.js simplifica el archivo principal al contener toda la prosa narrativa y las herramientas de dibujo: la función textos() almacena la totalidad de la historia, las funciones boton() y decisiones() son utilidades para dibujar visualmente los botones de avance (rojos) y los de opción (azules) respectivamente, y la función click() es la utilidad geométrica que el motor usa para determinar si un clic se ha producido dentro de los límites de un elemento interactivo. Así, el programa logra su objetivo manteniendo una separación clara entre la presentación constante (manejada por draw) y la lógica de transición (manejada por mousePressed), todo ello orquestado por la variable de estado título.</p>
+                <details class="mt-4">
+                    <summary class="inline-block px-4 py-2 bg-custom-dark-blue text-white rounded-lg shadow-md cursor-pointer hover:bg-blue-800 transition duration-300">Ver código</summary>
+                    <div class="grid grid-cols-1 gap-4 mt-4">
+                        <img src="Imágenes/c1.png" alt="Código 1" class="responsive-img">
+                        <img src="Imágenes/c2.png" alt="Código 2" class="responsive-img">
+                        <img src="Imágenes/c3.png" alt="Código 3" class="responsive-img">
+                        <img src="Imágenes/c4.png" alt="Código 4" class="responsive-img">
+                        <img src="Imágenes/c5.png" alt="Código 5" class="responsive-img">
+                        <img src="Imágenes/c6.png" alt="Código 6" class="responsive-img">
+                    </div>
+                </details>
+            </section>
+
+            <section id="pr" class="p-4 rounded-xl bg-gray-800/50">
+                <h4 class="text-xl font-semibold mb-3 border-l-4 border-custom-dark-blue pl-3 inline-block">Programa</h4>
+                <div class="flex justify-center items-center w-full mt-4">
+                    <div class="iframe-container">
+                        <iframe src="tpfinalparte1/index.html" frameborder="0" class="w-full h-full rounded-xl shadow-lg"></iframe>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+</body>
+
+</html>
